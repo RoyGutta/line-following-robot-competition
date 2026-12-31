@@ -47,7 +47,7 @@ export const RULES: { title: string; figure?: "robot" | "track" | "day"; items: 
   {
     title: "Entering",
     items: [
-      { icon: "people", label: "Two levels", value: "Middle School is grades 7 to 8. High School is grades 9 to 12. Each level has its own competition." },
+      { icon: "people", label: "Two levels", value: "Middle School is grades 7 to 8. High School is grades 9 to 12, plus college if applicable. Each level has its own competition." },
       { icon: "team", label: "Alone or in a team", value: `Enter by yourself, or in a team of up to ${MAX_TEAM} people. The person who registers counts as one of the ${MAX_TEAM}. Each team brings one robot.` },
       { icon: "fee", label: "Cost", value: `$${PRICE_PER_PERSON} for each person, not for each team. Subject to change.` },
       { icon: "place", label: `At ${VENUE}`, value: "The competition is held at the school. The room and the entrance to use will be posted here." },
@@ -58,7 +58,7 @@ export const RULES: { title: string; figure?: "robot" | "track" | "day"; items: 
     figure: "robot",
     items: [
       { icon: "robot", label: "Arrive ready to test", value: "Robots must be fully assembled when you arrive. There is no time to build at the event, but you can make adjustments." },
-      { icon: "auto", label: "No driver", value: "Once your robot crosses the starting line, it has to run by itself. No steering, remote control or any other control from outside." },
+      { icon: "auto", label: "No driver", value: "Once your robot crosses the starting line, it has to run by itself. No steering, remote control or any other control from outside. You can make adjustments before a run." },
       { icon: "sensor", label: "Up to 10 infrared sensors", value: "Your robot can use at most 10 infrared sensors." },
       { icon: "size", label: "Any shape, under 25 cm³", value: "Your robot can be any shape or size, but it must be under 25 cm³." },
       { icon: "battery", label: "No lithium-ion batteries", value: "Lithium-ion batteries aren't allowed." },

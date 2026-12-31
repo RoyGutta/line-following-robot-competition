@@ -44,7 +44,7 @@ test("the confirmed facts are the ones the organizers gave", () => {
 
 test("nothing unconfirmed is stated: no number of spots, room, or college level", () => {
   assert.doesNotMatch(all, /\b(20|40) (teams|spots)|gymnasium|cafeteria|\broom \d|polymer/i);
-  assert.deepEqual(all.match(/[^"]*college[^"]*/gi), ["Whether college students can enter"]); // only as an open question
+  assert.deepEqual(all.match(/[^".]*college[^".]*/gi), ["Whether college students can enter", " High School is grades 9 to 12, plus college if applicable"]); // the rules' own words, and still an open question
   for (const open of ["Whether college students can enter", "How the design score counts", "What happens after leaving the line or the field", "Number of spots", "Room and entrance", "How to pay"])
     assert.ok(event.AWAITING.some((a) => a.label === open), open);
   assert.match(event.QUESTIONS.find((x) => x.question === "How big can my robot be?")!.answer!, /under 25 cm³/);

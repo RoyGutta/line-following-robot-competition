@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { chromium } from "playwright";
 import { serve } from "./static-server.mjs";
-import { INTEREST_FORM } from "../content/event.ts";
+import { INTEREST_FORM, QUESTIONS } from "../content/event.ts";
 
 /** A time this many seconds after the interest form closes. */
 const closing = (seconds) => new Date(Date.parse(INTEREST_FORM.closes) + seconds * 1000).toISOString();
@@ -204,7 +204,8 @@ const checks = [
     await page.waitForTimeout(450);
     assert.equal(await first.getAttribute("open"), null);
     const waiting = items.filter({ has: page.locator("small") });
-    assert.equal(await waiting.count(), 1);
+    assert.equal(await waiting.count(), QUESTIONS.filter((q) => q.answer === null).length);
+    if (!(await waiting.count())) return;
     await waiting.first().locator("summary").click();
     await page.waitForTimeout(450);
     assert.match(await waiting.first().innerText(), /haven't confirmed this yet/);

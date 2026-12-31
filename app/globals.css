@@ -223,6 +223,8 @@ h1, h2, h3, h4, dt, summary, label { overflow-wrap: break-word; }
 .status[data-state="no-link"] { background: var(--aqua); color: var(--navy); }
 .entry p { color: var(--ink-soft); }
 .entry p strong { color: var(--ink); }
+.entry .steps { list-style: decimal; padding-left: 1.25em; display: grid; gap: 8px; color: var(--ink-soft); }
+.entry .steps strong { color: var(--ink); }
 .entry .step-date { font-size: 1.1875rem; font-weight: 680; color: var(--ink); }
 .cost { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 24px clamp(28px, 5vw, 72px); margin-top: clamp(40px, 5vw, 64px); }
 .cost h3 { font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 780; font-stretch: 118%; letter-spacing: -0.03em; line-height: 1; }
@@ -271,16 +273,14 @@ h1, h2, h3, h4, dt, summary, label { overflow-wrap: break-word; }
 .lost { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 20px; padding: 24px clamp(24px, 10vw, 160px); }
 .lost h1 { font-size: clamp(2.6rem, 8vw, 6rem); }
 
-/* Section titles are uncovered from the left as they scroll in, like tape being laid down. */
+/* Section titles stay still and nothing here hides words, so a page that is printed or pictured in one go reads well. */
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .section h2, .finish h2 { animation: lay linear backwards; animation-timeline: view(); animation-range: entry 0% cover 12%; }
     .racer { animation: race linear both; animation-timeline: view(); animation-range: cover 18% cover 72%; }
     .racer-b { animation-name: race-b; }
     .stops li, .entry > li, .awaiting { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
   }
 }
-@keyframes lay { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
 @keyframes race { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 @keyframes race-b { from { offset-distance: 0%; } 40% { offset-distance: 44%; } to { offset-distance: 91%; } }
 @keyframes rise { from { transform: translateY(28px); } }

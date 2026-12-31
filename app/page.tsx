@@ -69,7 +69,7 @@ export default function Page() {
           <section className="section" id="rules" aria-labelledby="rules-title">
             <div className="intro">
               <h2 id="rules-title">The rules</h2>
-              <p>Rules as of {RULES_DATE}. A few points are still awaiting confirmation. You&apos;ll find them at the end of this section.</p>
+              <p>Your robot has to find a black line on white fabric and follow it by itself, without leaving the competition area. Rules as of {RULES_DATE}. A few points are still awaiting confirmation. You&apos;ll find them at the end of this section.</p>
             </div>
             {RULES.map((group) => (
               <div className="rule-group" key={group.title} data-figure={group.figure}>
@@ -116,7 +116,12 @@ export default function Page() {
               <li><InterestForm atBuild={interestState(Date.now(), INTEREST_FORM)} /></li>
               <li>
                 <div className="step-head"><h3>Official registration</h3><span className="status" data-state="later">Not open yet</span></div>
-                <p>This is the form that will register you. Enter by yourself or as a team.</p>
+                <p>This is the form that will register you.</p>
+                <ol className="steps">
+                  <li><strong>Choose how you compete.</strong> By yourself, or in a team of up to {MAX_TEAM}.</li>
+                  <li><strong>Fill in the form</strong> when it opens.</li>
+                  <li><strong>Pay ${PRICE_PER_PERSON} for each person.</strong> How to pay will be posted here.</li>
+                </ol>
                 <p className="step-date">Expected after winter break</p>
                 <p className="step-note">The link will be posted here when it opens.</p>
               </li>
