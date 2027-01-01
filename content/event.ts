@@ -60,7 +60,7 @@ export const RULES: { title: string; figure?: "robot" | "track" | "day"; items: 
       { icon: "robot", label: "Arrive ready to test", value: "Robots must be fully assembled when you arrive. There is no time to build at the event, but you can make adjustments." },
       { icon: "auto", label: "No driver", value: "Once your robot crosses the starting line, it has to run by itself. No steering, remote control or any other control from outside. You can make adjustments before a run." },
       { icon: "sensor", label: "Up to 10 infrared sensors", value: "Your robot can use at most 10 infrared sensors." },
-      { icon: "size", label: "Any shape, under 25 cm³", value: "Your robot can be any shape or size, but it must be under 25 cm³." },
+      { icon: "size", label: "Any shape, with a size limit", value: "Your robot can be any shape. The organizers are confirming the exact size limit, so check here before you build." },
       { icon: "battery", label: "No lithium-ion batteries", value: "Lithium-ion batteries aren't allowed." },
       { icon: "track", label: "Leave the track as it is", value: "Your robot can't change the track in any way. Any damage to the track means disqualification." },
     ],
@@ -122,6 +122,7 @@ export const DESIGN_SCORE: { category: string; rows: [string, number, string][] 
 export const AWAITING: { icon: DetailIcon; label: string }[] = [
   { icon: "date", label: "Final date and start time" },
   { icon: "place", label: "Room and entrance" },
+  { icon: "size", label: "Robot size limit" },
   { icon: "people", label: "Number of spots" },
   { icon: "people", label: "Whether college students can enter" },
   { icon: "award", label: "How the design score counts" },
@@ -165,7 +166,7 @@ export const QUESTIONS: Question[] = [
     answer: "Your name, your school and level, your school and personal email addresses, and a parent or guardian's name, email address and phone number. Your own phone number is optional. It also asks when you're free, if you want to enter alone or with a team, and if you'd like guidance from high school students. You need to be signed in to a Google account to send it.",
   },
   { question: "Where is it held?", answer: `At ${VENUE}. The room and the entrance to use will be posted here.` },
-  { question: "How big can my robot be?", answer: "It must be under 25 cm³. It can be any shape." },
+  { question: "How big can my robot be?", answer: "The organizers are confirming the exact size limit, and it will be posted here. Your robot can be any shape." },
   {
     question: "How do you win?",
     answer: "By being fast, then by winning races. Your best qualification time decides if you're one of the 8 that move on to the knockout stage. There, teams race side by side and time doesn't matter. Robots also get a design score, and how it counts toward the awards is awaiting confirmation.",

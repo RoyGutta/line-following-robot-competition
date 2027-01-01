@@ -37,7 +37,7 @@ test("the confirmed facts are the ones the organizers gave", () => {
   assert.equal(event.TENTATIVE_DATES, "February 21 to March 7, 2027");
   assert.match(all, /fully assembled/);
   assert.match(all, /doesn't guarantee a spot/);
-  for (const rule of [/grades 7 to 8/, /grades 9 to 12/, /Lithium-ion batteries aren't allowed/, /Up to 10 infrared sensors/, /Any shape, under 25 cm³/, /any shape or size, but it must be under 25 cm³/, /each person, subject to change/, /2 inches thick/, /7 meters long, 2 meters wide/, /up to 5 minutes/, /up to 3 runs/, /8 fastest times/, /double elimination/, /5 seconds in Middle School and 10 seconds in High School/, /top two teams in each level/])
+  for (const rule of [/grades 7 to 8/, /grades 9 to 12/, /Lithium-ion batteries aren't allowed/, /Up to 10 infrared sensors/, /Any shape, with a size limit/, /confirming the exact size limit/, /each person, subject to change/, /2 inches thick/, /7 meters long, 2 meters wide/, /up to 5 minutes/, /up to 3 runs/, /8 fastest times/, /double elimination/, /5 seconds in Middle School and 10 seconds in High School/, /top two teams in each level/])
     assert.match(all, rule);
   assert.deepEqual(event.DESIGN_SCORE.map((c) => [c.rows.length, c.rows.at(-1)![1]]), [[10, 10], [10, 10], [4, 10]]);
 });
@@ -45,10 +45,10 @@ test("the confirmed facts are the ones the organizers gave", () => {
 test("nothing unconfirmed is stated: no number of spots, room, or college level", () => {
   assert.doesNotMatch(all, /\b(20|40) (teams|spots)|gymnasium|cafeteria|\broom \d|polymer/i);
   assert.deepEqual(all.match(/[^".]*college[^".]*/gi), ["Whether college students can enter", " High School is grades 9 to 12, plus college if applicable"]); // the rules' own words, and still an open question
-  for (const open of ["Whether college students can enter", "How the design score counts", "What happens after leaving the line or the field", "Number of spots", "Room and entrance", "How to pay"])
+  for (const open of ["Robot size limit", "Whether college students can enter", "How the design score counts", "What happens after leaving the line or the field", "Number of spots", "Room and entrance", "How to pay"])
     assert.ok(event.AWAITING.some((a) => a.label === open), open);
-  assert.match(event.QUESTIONS.find((x) => x.question === "How big can my robot be?")!.answer!, /under 25 cm³/);
-  assert.deepEqual([...new Set(all.match(/\b25\b.{0,4}/g))], ["25 cm³"]); // the organizers' own unit, never 25 cm a side
+  assert.match(event.QUESTIONS.find((x) => x.question === "How big can my robot be?")!.answer!, /confirming the exact size limit/);
+  assert.doesNotMatch(all, /\b25\b|cm³|cubic/); // no size until the written rules and the organizers agree
   assert.match(event.QUESTIONS.find((x) => x.question === "Where is it held?")!.answer!, /^At Chantilly High School\./);
 });
 
